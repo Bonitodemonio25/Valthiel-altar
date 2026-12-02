@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09060b">
+  <meta name="description" content="Un santuario nocturno hecho para Valthiel.">
+  <title>Valthiel · Santuario de las rosas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23130d14'/%3E%3Cellipse cx='32' cy='11' rx='15' ry='4' fill='none' stroke='%23d5b176' stroke-width='2'/%3E%3Cpath fill='%23822846' d='M32 54C10 39 10 17 22 18c5 0 8 2 10 7 2-5 5-7 10-7 12-1 12 21-10 36Z'/%3E%3Cpath d='M17 22c-7-2-8-8-4-13 1 7 5 9 10 10M47 22c7-2 8-8 4-13-1 7-5 9-10 10' fill='none' stroke='%23d5b176' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="altar.js"></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="sigil" viewBox="0 0 80 80">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="40" cy="12.5" rx="18" ry="5"/>
+          <path d="M40 65C25 54 12 40 18 29c4-7 15-8 22 3 7-11 18-10 22-3 6 11-7 25-22 36Z"/>
+          <path d="M18 29C8 24 8 15 13 9c0 9 5 13 12 15M62 29C72 24 72 15 67 9c0 9-5 13-12 15"/>
+          <path d="M40 38v16m-6-8h12"/>
+        </g>
+      </symbol>
+      <symbol id="tracery-top" viewBox="0 0 320 90">
+        <g fill="none" stroke="currentColor" stroke-linejoin="round">
+          <path d="M15 88V56Q73 54 116 33Q144 19 160 3Q176 19 204 33Q247 54 305 56V88" stroke-width="2.2"/>
+          <path d="M35 88V63Q84 61 123 41Q148 28 160 14Q172 28 197 41Q236 61 285 63V88" stroke-width="1.4" opacity=".85"/>
+          <path d="M63 87Q97 75 122 54M257 87Q223 75 198 54" stroke-width="1.4" opacity=".75"/>
+          <circle cx="160" cy="46" r="18" stroke-width="1.2"/>
+          <circle cx="160" cy="46" r="10" stroke-width="1" opacity=".8"/>
+          <path d="M160 28V64M142 46H178M148 34c3 7 11 12 12 12 1 0 9-5 12-12" stroke-width="1.2"/>
+          <path d="M116 53c-8-9-17-8-24 2 7 8 16 9 24-2Zm88 0c8-9 17-8 24 2-7 8-16 9-24-2Z" stroke-width="1.1" opacity=".7"/>
+        </g>
+      </symbol>
+      <symbol id="rosette" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="1.25">
+          <circle cx="50" cy="50" r="45"/>
+          <circle cx="50" cy="50" r="39" opacity=".8"/>
+          <g transform="translate(50 50)">
+            <path d="M0-31C-12-31-18-20-18-12C-18-4-10 4 0 7C10 4 18-4 18-12C18-20 12-31 0-31Z" fill="currentColor" opacity=".25"/>
+            <path d="M0-31V7" opacity=".8"/>
+          </g>
+          <use href="#petal-mark" transform="rotate(45 50 50)"/>
+          <use href="#petal-mark" transform="rotate(90 50 50)"/>
+          <use href="#petal-mark" transform="rotate(135 50 50)"/>
+          <use href="#petal-mark" transform="rotate(180 50 50)"/>
+          <use href="#petal-mark" transform="rotate(225 50 50)"/>
+          <use href="#petal-mark" transform="rotate(270 50 50)"/>
+          <use href="#petal-mark" transform="rotate(315 50 50)"/>
+          <circle cx="50" cy="50" r="7" fill="currentColor" opacity=".22"/>
+        </g>
+      </symbol>
+      <symbol id="petal-mark" viewBox="0 0 100 100">
+        <path d="M50 19C38 19 32 30 32 38C32 46 40 54 50 57C60 54 68 46 68 38C68 30 62 19 50 19Z" fill="currentColor" opacity=".25"/>
+        <path d="M50 19V57" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".8"/>
+      </symbol>
+      <linearGradient id="rose-grad" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#efb0ba"/>
+        <stop offset=".34" stop-color="#bb4c67"/>
+        <stop offset="1" stop-color="#4f162a"/>
+      </linearGradient>
+      <linearGradient id="leaf-grad" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#869376"/>
+        <stop offset="1" stop-color="#223128"/>
+      </linearGradient>
+      <symbol id="rose-ornament" viewBox="0 0 120 120">
+        <g stroke="#4a1626" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M60 92c-4 10-9 16-16 22m14-16c-11 1-19-4-27-15 13-6 23-5 29 1m8 8c12 2 23-1 31-12-12-7-23-7-31 0" fill="none" stroke="#6e7f66" stroke-width="2.2"/>
+          <path d="M59 17c16-11 33-3 39 14 17 0 27 18 18 33 0 18-16 29-31 28-9 8-26 11-39-1-18 5-35-9-35-26-10-16 1-35 20-37 8-14 19-16 28-11Z" fill="#7d233f" stroke-width="1.7"/>
+          <path d="M37 37c7-13 23-17 37-8 13-2 22 11 16 24-5 16-23 21-37 14-13 0-22-14-16-30Z" fill="#b43f5e" stroke="#d98a99" stroke-width="1.7"/>
+          <path d="M44 47c7-8 17-9 24-4 6 5 7 14 1 20-8 9-24 6-24-5 0-5 4-9 9-10 5-1 10 4 8 8-3 4-8 2-8-2" fill="none" stroke="#efc0c8" stroke-width="1.7"/>
+          <path d="M60 93l4 10m-10-3-6 8m19-16 8 8" fill="none" stroke="#98a27f" stroke-width="2.2"/>
+        </g>
+      </symbol>
+      <symbol id="sprig-left" viewBox="0 0 250 180">
+        <g fill="none" stroke="#a58a62" stroke-width="1.4" stroke-linecap="round">
+          <path d="M18 168C58 136 96 125 139 95C181 66 208 28 241 16"/>
+          <path d="M74 130C56 101 42 86 18 76M112 109C126 128 148 146 173 153M156 84C154 58 164 34 181 16"/>
+        </g>
+        <g fill="url(#leaf-grad)" stroke="#9aa083" stroke-width=".7">
+          <path d="M40 147Q18 150 15 126Q38 126 40 147Z"/>
+          <path d="M65 130Q56 102 79 91Q86 116 65 130Z"/>
+          <path d="M108 108Q128 104 143 124Q121 130 108 108Z"/>
+          <path d="M160 84Q141 69 149 49Q169 55 160 84Z"/>
+          <path d="M182 64Q204 64 213 84Q192 87 182 64Z"/>
+        </g>
+        <use href="#rose-ornament" x="0" y="58" width="102" height="102"/>
+        <use href="#rose-ornament" x="84" y="28" width="84" height="84"/>
+        <use href="#rose-ornament" x="153" y="0" width="58" height="58"/>
+      </symbol>
+      <symbol id="sprig-right" viewBox="0 0 250 180">
+        <use href="#sprig-left" transform="translate(250 0) scale(-1 1)"/>
+      </symbol>
+      <symbol id="book-corner" viewBox="0 0 120 120">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 10h100v22M10 10v100h22M32 32C54 26 66 26 88 32M32 54C54 48 66 48 88 54M32 76C52 70 63 70 82 74" opacity=".65"/>
+          <path d="M10 10C25 15 35 25 40 40M110 10C95 15 85 25 80 40"/>
+          <path d="M20 100c15-3 24-12 28-28"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#santuario">Saltar al santuario</a>
+
+  <div class="veil"></div>
+  <div class="sparks" aria-hidden="true"></div>
+
+  <header class="topbar" id="inicio">
+    <div class="topbar-inner shell">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <svg aria-hidden="true"><use href="#sigil"/></svg>
+        <span>Valthiel</span>
+      </a>
+      <nav class="nav" aria-label="Navegación">
+        <a href="#santuario">Santuario</a>
+        <a href="#ofrendas">Ofrendas</a>
+        <a href="#libro">Libro</a>
+      </nav>
+      <button id="music-quick" class="quick-music" type="button" aria-label="Reproducir música" aria-pressed="false">♫</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" id="santuario" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">UN RINCÓN HECHO PARA TI</p>
+        <h1 id="titulo">Valthiel</h1>
+        <p class="subtitle">Si alguna vez te preguntas si tienes un lugar bonito donde quedarte, aquí está.</p>
+        <p class="dedication">No importa si vienes con alas oscuras, con halo, con mirada traviesa o con las manos llenas de rosas. Este pequeño santuario sigue siendo tuyo, con una penumbra más quieta, más íntima y más cercana a ti.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#retablo">Ver tus formas</a>
+          <a class="secondary-link" href="#libro">Leer el libro</a>
+        </div>
+      </div>
+
+      <section class="retablo-block" id="retablo" aria-labelledby="nombre-forma">
+        <div class="crown-panel" aria-hidden="true">
+          <svg class="crown-tracery"><use href="#tracery-top"/></svg>
+          <svg class="crown-rosette"><use href="#rosette"/></svg>
+        </div>
+
+        <div class="retablo-outer">
+          <div class="retablo-columns" aria-hidden="true">
+            <span class="column left"></span>
+            <span class="column right"></span>
+          </div>
+
+          <div class="altar-tablet">
+            <div class="portrait-stage">
+              <div class="inner-frame">
+                <a id="portrait-link" class="portrait-link" href="assets/forma-1.webp" aria-label="Ampliar Rosa de medianoche">
+                  <img id="portrait"
+                       src="assets/forma-1-640.webp"
+                       srcset="assets/forma-1-400.webp 400w, assets/forma-1-640.webp 640w, assets/forma-1-800.webp 800w, assets/forma-1.webp 1254w"
+                       sizes="(min-width: 1040px) 470px, (min-width: 700px) 53vw, calc(100vw - 76px)"
+                       width="1254" height="1254" fetchpriority="high"
+                       alt="Valthiel de cabello blanco, ojos rojo y dorado, cuernos, halo y alas negras, con una rosa.">
+                  <span class="expand" aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <svg class="floral left" aria-hidden="true"><use href="#sprig-left"/></svg>
+              <svg class="floral right" aria-hidden="true"><use href="#sprig-right"/></svg>
+
+              <div class="altar-shelf" aria-hidden="true">
+                <div id="altar-gifts" class="altar-gifts">
+                  <span class="gift candle"><i></i></span>
+                  <span class="gift rose"><svg viewBox="0 0 120 120"><use href="#rose-ornament"/></svg></span>
+                  <span class="gift heart">♥</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="caption-bar">
+              <button id="prev-form" type="button" class="arrow" aria-label="Forma anterior">‹</button>
+              <div class="caption-text" aria-live="polite" aria-atomic="true">
+                <span id="form-number" class="roman">I · V</span>
+                <strong id="nombre-forma">Rosa de medianoche</strong>
+                <p id="form-desc">A veces suave, a veces inquietante; siempre inconfundiblemente tú.</p>
+              </div>
+              <button id="next-form" type="button" class="arrow" aria-label="Forma siguiente">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="thumbs-wrap">
+          <p class="thumbs-title">Tus otras formas</p>
+          <div class="form-picker" role="toolbar" aria-label="Seleccionar forma de Valthiel">
+            <button class="form-tab" type="button" aria-pressed="true" data-form="0">
+              <img src="assets/forma-1-180.webp" width="180" height="180" alt="Miniatura de Rosa de medianoche">
+              <span>Medianoche</span>
+            </button>
+            <button class="form-tab" type="button" aria-pressed="false" data-form="1">
+              <img src="assets/forma-2-180.webp" width="180" height="180" alt="Miniatura de Rosa carmesí">
+              <span>Carmesí</span>
+            </button>
+            <button class="form-tab" type="button" aria-pressed="false" data-form="2">
+              <img src="assets/forma-3-180.webp" width="180" height="180" alt="Miniatura de La guardiana">
+              <span>Guardiana</span>
+            </button>
+            <button class="form-tab" type="button" aria-pressed="false" data-form="3">
+              <img src="assets/forma-4-180.webp" width="180" height="180" alt="Miniatura de La traviesa">
+              <span>Traviesa</span>
+            </button>
+            <button class="form-tab" type="button" aria-pressed="false" data-form="4">
+              <img src="assets/forma-5-180.webp" width="180" height="180" alt="Miniatura de Alas del alba">
+              <span>Alba</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="devotions shell" id="ofrendas" aria-labelledby="titulo-ofrendas">
+      <div class="section-heading">
+        <p class="eyebrow">OFRENDAS</p>
+        <h2 id="titulo-ofrendas">Pequeñas cosas para dejarte aquí</h2>
+        <p>No hacen ruido. Solo vuelven el santuario un poco más cálido.</p>
+      </div>
+
+      <div class="offering-layout">
+        <div class="offering-table">
+          <button id="candle-toggle" class="offering" type="button" aria-pressed="false">
+            <span class="icon">🕯️</span>
+            <span class="label"><small>luz suave</small><strong>Encender vela</strong></span>
+          </button>
+          <button id="rose-toggle" class="offering" type="button" aria-pressed="false">
+            <span class="icon">🌹</span>
+            <span class="label"><small>flor carmesí</small><strong>Dejar una rosa</strong></span>
+          </button>
+          <button id="heart-toggle" class="offering" type="button" aria-pressed="false">
+            <span class="icon">♥</span>
+            <span class="label"><small>afecto quieto</small><strong>Dar un corazón</strong></span>
+          </button>
+        </div>
+        <p id="offering-status" class="status" aria-live="polite">Todo está sereno.</p>
+      </div>
+    </section>
+
+    <section class="book-music shell">
+      <section class="book-panel" id="libro" aria-labelledby="titulo-libro">
+        <div class="book-heading">
+          <p class="eyebrow">LIBRO PRIVADO</p>
+          <h2 id="titulo-libro">Palabras para Valthiel</h2>
+        </div>
+        <div class="book-shell">
+          <div class="book-page left-page">
+            <svg class="page-corner top" aria-hidden="true"><use href="#book-corner"/></svg>
+            <blockquote>
+              Aunque cambies de rostro,<br>
+              de alas o de color,<br>
+              seguiré reconociéndote<br>
+              entre todas las rosas.
+            </blockquote>
+            <p class="book-note">Lo que escribas se guarda en este navegador, no se envía a nadie.</p>
+          </div>
+          <div class="book-page right-page">
+            <form id="note-form" class="note-form">
+              <label for="note">Escribe algo bonito</label>
+              <textarea id="note" maxlength="600" rows="7" placeholder="Puedes dejar una caricia en forma de palabras…"></textarea>
+              <div class="note-meta">
+                <span id="note-count">0 / 600</span>
+                <button type="submit">Guardar en el libro</button>
+              </div>
+            </form>
+            <p id="note-status" class="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="notes-list" class="notes-list"></div>
+      </section>
+
+      <section class="music-box" aria-labelledby="titulo-musica">
+        <div class="section-heading left">
+          <p class="eyebrow">CAJA DE MÚSICA</p>
+          <h2 id="titulo-musica">Vals de las rosas</h2>
+          <p>Una melodía pequeña, por si quieres quedarte un rato.</p>
+        </div>
+        <div class="music-shell">
+          <div class="music-disc" aria-hidden="true"></div>
+          <div class="music-controls">
+            <button id="music-toggle" type="button" aria-pressed="false">Reproducir</button>
+            <label for="volume">Volumen</label>
+            <input id="volume" type="range" min="0" max="100" value="35">
+            <p id="music-status" class="status" aria-live="polite">Música apagada.</p>
+          </div>
+          <audio id="music" src="assets/vals-de-las-rosas.mp3" preload="none" loop></audio>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <svg class="footer-rose" aria-hidden="true"><use href="#rose-ornament"/></svg>
+    <p>Hecho con calma, pensando en ti, Valthiel.</p>
+  </footer>
+
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <form method="dialog" class="viewer-close"><button id="close-viewer" type="submit" aria-label="Cerrar visor">✕</button></form>
+    <div class="viewer-toolbar">
+      <div>
+        <strong id="viewer-title">Rosa de medianoche</strong>
+        <span id="viewer-count">1 / 5</span>
+      </div>
+    </div>
+    <div class="viewer-stage">
+      <button id="viewer-prev" type="button" class="viewer-arrow" aria-label="Imagen anterior">‹</button>
+      <img id="viewer-img" src="assets/forma-1.webp" alt="" width="1254" height="1254">
+      <p id="viewer-message" hidden>No se pudo cargar esta imagen.</p>
+      <button id="viewer-next" type="button" class="viewer-arrow" aria-label="Imagen siguiente">›</button>
+    </div>
+  </dialog>
+</body>
+</html>
